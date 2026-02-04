@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de Vinculación | Cuentos y Saberes</title>
+    <style>
+        /* --- VARIABLES Y RESET (CSS) --- */
+        :root {
+            --primary-color: #f80c0c; /* Marrón tierra */
+            --secondary-color: #492904; /* Chocolate */
+            --accent-color: #FFD700; /* Dorado */
+            --light-bg: #F9F5F0; /* Beige suave */
+            --text-color: #333;
+            --white: #ffffff;
+            --gray-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER Y NAV --- */
+        header {
+            background-color: var(--white);
+            color: var(--text-color);
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Branding */
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+        }
+
+        .brand-text h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.9rem;
+            color: #666;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Navegación */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--white);
+            background-color: var(--primary-color);
+        }
+
+        /* Responsive Nav */
+        @media (max-width: 900px) {
+            .container { flex-direction: column; gap: 15px; padding: 10px; }
+            .brand-container { flex-direction: column; text-align: center; }
+            nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
+        }
+
+        /* --- DROPDOWN MENU --- */
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--white);
+            min-width: 180px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 4px;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-top: 3px solid var(--secondary-color);
+        }
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #eee;
+            background-color: transparent;
+            text-align: center; /* Texto del menú centrado */
+        }
+        .dropdown-content a:hover {
+            background-color: #f0f0f0;
+            color: var(--primary-color);
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* --- SECCIONES (MAIN) --- */
+        main { flex: 1; padding: 2rem 0; }
+        .section-content { display: none; animation: fadeIn 0.5s ease-in; }
+        .section-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- ESTILOS GENERALES DE CONTENIDO --- */
+        .hero-welcome {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+        .hero-welcome h2 { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem; }
+        .hero-welcome p { font-size: 1.2rem; color: #555; }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .info-text { flex: 1; }
+        .info-text h3 { color: var(--secondary-color); font-size: 1.8rem; margin-bottom: 1rem; border-bottom: 2px solid var(--accent-color); display: inline-block; padding-bottom: 5px;}
+        .info-text p { line-height: 1.6; text-align: justify; margin-bottom: 1rem; }
+        .info-text ul { padding-left: 20px; line-height: 1.6; }
+        .info-text li { margin-bottom: 8px; }
+        .info-text strong { color: var(--primary-color); }
+        .info-img { flex: 1; display: flex; justify-content: center; align-items: center; }
+        .info-img img { width: 100%; max-width: 500px; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); object-fit: cover; }
+        @media (max-width: 768px) { .info-row { flex-direction: column; } .info-img img { max-width: 100%; } }
+
+        /* --- CARDS GRID (General) --- */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        
+        /* --- CUENTOS VIRTUALES (CENTRADO TOTAL) --- */
+        .centered-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        .centered-grid .card {
+            width: 100%;
+            max-width: 350px; 
+            
+        }
+        /* Esto centra el texto descriptivo DENTRO de las tarjetas de cuentos */
+        .centered-grid .card-body {
+            text-align: center; 
+            align-items: center;
+        }
+
+        .card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.3s; display: flex; flex-direction: column; border: 1px solid #eee; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-header { height: 150px; background-color: #f4f4f4; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-title { color: var(--secondary-color); margin-bottom: 1rem; font-weight: bold; font-size: 1.4rem; text-align: center; }
+        
+        .btn { display: inline-block; background-color: var(--secondary-color); color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin-top: 10px; text-align: center; transition: background 0.3s; }
+        .btn:hover { background-color: var(--primary-color); }
+        
+        .centered-image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        footer { background-color: #2c2c2c; color: #aaa; text-align: center; padding: 1.5rem 0; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="brand-container">
+                <img src="logo unl.png" alt="Logo Pedagogía" class="logo-img">
+                <div class="brand-text">
+                    <h1>Carrera: Pedagogía de las Ciencias Experimentales Informática</h1>
+                    <span>Proyecto de Vinculación "Cuentos, Costumbres y saberes de la interculturalidad"</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('inicio', this)" class="active">Inicio</a></li>
+                    <li><a href="#" onclick="showSection('centro', this)">Centro San Jerónimo Emiliani</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Cuentos ▾</a>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="showSection('cuentos-virtuales', this)">Cuentos Virtuales</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div id="inicio" class="section-content active">
+            <div class="hero-welcome">
+                <h2>Bienvenido a nuestra pagina</h2>
+                <p>“Descubramos juntos la labor del Centro de Acogimiento San Jerónimo Emiliani a través de un cuento educativo”.</p>
+            </div>
+
+            <div class="info-row">
+                <div class="info-text">
+                    <h3>Ubicación</h3>
+                    <p>
+                        Loja es una ciudad con gran valor histórico situada en el sur del Ecuador y es la capital de la provincia que lleva su mismo nombre. Fue fundada en el año 1548 por el capitán español Alonso de Mercadillo, y a lo largo del tiempo ha preservado una fuerte herencia colonial y cultural.
+
+Es reconocida como la “Capital Musical y Cultural del Ecuador”, debido a que la música y las artes tienen un papel fundamental en la vida de sus habitantes. En la ciudad se realizan diversos festivales y presentaciones artísticas, además de contar con instituciones, escuelas y museos dedicados al desarrollo cultural.
+                    </p>
+                    <p>
+                        Es conocida como la <strong>“Capital Musical y Cultural de Ecuador”</strong>, ya que la música y las artes forman parte esencial 
+                        de su identidad. La ciudad acoge festivales, conciertos y tiene escuelas y museos dedicados a la música y a las 
+                        expresiones artísticas.
+                    </p>
+                </div>
+                <div class="loja.jpg">
+                    <img src="loja.jpg" alt="Puerta de la Ciudad de Loja">
+                </div>
+            </div>
+
+            <div class="info-row" style="flex-direction: row-reverse;"> 
+                <div class="info-text">
+                    <h3>SÍMBOLOS DE LA CIUDAD DE LOJA</h3>
+                    <p>
+                        El Escudo de Loja representa su importancia histórica y ubicación estratégica como enlace hacia la Amazonía
+                        ecuatoriana, resaltando su relación con la región del Pacífico y el sistema fluvial amazónico. Como
+                        reconocimiento a la fidelidad de sus habitantes a la Corona española, el rey Felipe II concedió en 1567 el
+                        título de “Muy Noble y Muy Leal Ciudad de Loja” y posteriormente, en 1571, su Escudo de Armas.
+                    </p>
+                    <ul>
+                        <li><strong>Campo Rojo:</strong> Sacrificio de los lojanos por la victoria.</li>
+                        <li><strong>Ciudad de Oro:</strong> Nobleza, riqueza y poder de Loja.</li>
+                        <li><strong>Ríos de Azul y Plata:</strong> Malacatos y Zamora, fuentes auríferas en la Colonia.</li>
+                        <li><strong>Gente de Guerra:</strong> Labor colonizadora y vigilancia de los lojanos.</li>
+                        <li><strong>Bandera Blanca con Armas Reales:</strong> Paz y lealtad de los lojanos.</li>
+                    </ul>
+                </div>
+                <div class="info-img">
+                     <img src="escudo.jpg" alt="Escudo de Armas de Loja">
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-text">
+                    <h3>Capital Musical y Cultural de Ecuador</h3>
+                    <p>
+                        Loja, Ecuador, es conocida principalmente como la “Capital Musical y Cultural del Ecuador” 🎶🎭, por su 
+                        profunda tradición artística, especialmente en la música, la literatura y las artes. 
+                        También se la reconoce como la “Cuna de artistas y poetas”, ya que ha sido el lugar de origen de
+                        destacados músicos, escritores e intelectuales del país.
+                    </p>
+                    <p>
+                    
+                    </p>
+                </div>
+                <div class="info-img">
+                    <img src="cultura loja.png" alt="Loja Capital Musical y Cultural">
+                </div>
+            </div>
+        </div>
+
+        <div id="centro" class="section-content">
+            <div class="hero-welcome" style="border-left: 5px solid var(--secondary-color);">
+                <h2>Centro de Acogimiento San Jerónimo Emiliani</h2>
+                <p>Protección, desarrollo integral y calidez humana para la niñez.</p>
+            </div>
+
+            <div class="info-row">
+                <div class="info-text">
+                    <h3>Objetivo</h3>
+                    <p>
+                        Brindar acogimiento institucional y protección a los niños y niñas en las edades comprendidas entre 
+                        0 a 12 años de edad, que han sido vulnerados sus derechos y se encuentran en estado de abandono, 
+                        riesgo, maltrato físico y psicológico por parte de sus progenitores o familiares.
+                    </p>
+                </div>
+                <div class="info-img">
+                    <img src="san jeronimo.jpg" alt="Equipo de trabajo del Centro">
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">MISIÓN</h4>
+                        <p style="text-align: justify;">
+                            Brindamos un servicio de calidad y calidez, a los niños y niñas en situación de riesgo, abandono, 
+                            maltrato físico y psicológico, ofreciendo un ambiente armónico, saludable, acorde sus necesidades, 
+                            en las que puedan desarrollar sus habilidades y destrezas, convirtiéndose en personas productivas 
+                            para la sociedad.
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">VISIÓN</h4>
+                        <p style="text-align: justify;">
+                            Ser un centro que promueva y proteja la restitución de los derechos de niñas y niñas, y fortalecido 
+                            con personal especializado, para velar por el desarrollo integral de los menores carentes de un 
+                            entorno familiar adecuado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <br><br>
+
+            <div class="info-row" style="flex-direction: row-reverse;">
+                <div class="info-text">
+                    <h3>SERVICIOS</h3>
+                    <p>El centro ofrece una cobertura integral que incluye:</p>
+                    <ul style="list-style-type: disc; padding-left: 20px;">
+                        <li>Ambiente de hogar, afectivo y seguro</li>
+                        <li>Alimentación completa y balanceada</li>
+                        <li>Control permanente de salud</li>
+                        <li>Atención odontológica</li>
+                        <li>Recreación y Acogimiento</li>
+                        <li>Apoyo psicológico y pedagógico</li>
+                        <li>Servicio Social y Educación</li>
+                        <li>Capacitación a los padres de familia</li>
+                        <li>Reinserción familiar</li>
+                    </ul>
+                </div>
+                <div class="info-img">
+                    <img src="casmul compañeros.jpg" alt="Servicios que ofrece el centro">
+                </div>
+            </div>
+        </div>
+
+        <div id="cuentos-virtuales" class="section-content">
+            <div class="hero-welcome">
+                <h2>📚 Cuentos Virtuales</h2>
+                <p>“Cuando la luz del monitor brilló, empezó el cuento…”</p>
+            </div>
+            
+            <div class="centered-grid">
+                <div class="card">
+                    <div class="card-header" style="background-color: #ffe4b5;">🎬</div>
+                    <div class="card-body">
+                        <h4 class="card-title">Video Cuento</h4>
+                        <p>Visualiza los personajes ilustres de nuestra tierra.</p>
+                        <a href="https://drive.google.com/file/d/1BOzrGFcwULOz6z-r60diRx-MvBCjA2Xs/view?usp=sharing" target="_blank" class="btn">Ver Video</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header" style="background-color: #ffe4b5;">📖</div>
+                    <div class="card-body">
+                        <h4 class="card-title">Cuento Digital</h4>
+                        <p>Lee nuestra publicación interactiva en formato libro digital.</p>
+                        <a href="https://drive.google.com/file/d/1ff9YjL28nheJYdRjaH50u_eqzyHP00CQ/view?usp=sharing" target="_blank" class="btn">Leer Libro</a>
+                        </div>
+                        </div>
+
+
+                        
+
+
+    <footer>
+        <p>&copy; 2026 Carrera: Pedagogía de las Ciencias Experimentales Informática | Proyecto de Vinculación</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId, element) {
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => section.classList.remove('active'));
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) targetSection.classList.add('active');
+
+            const navLinks = document.querySelectorAll('nav > ul > li > a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            if (element && !element.closest('.dropdown-content')) {
+                element.classList.add('active');
+            } else if (element && element.closest('.dropdown-content')) {
+                document.querySelector('.dropbtn').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
